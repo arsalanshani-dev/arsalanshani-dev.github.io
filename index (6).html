@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsalan Shani | Senior Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--d:#1f1e1d;--l:#fff;--o:#f0562b;--g:#f1f0ee;--m:#6d6a66}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--l);color:var(--d);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05}
+h2{font-size:clamp(2.4rem,7vw,4.5rem);margin-bottom:40px}
+.w{max-width:1100px;margin:auto;padding:0 24px}
+.hero{background:var(--d);color:#fff;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:16px}
+nav div{display:flex;gap:26px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.btn{display:inline-block;background:var(--o);color:#fff;padding:13px 24px;font-weight:600}
+.top{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-top:50px}
+.top h2{margin:0 0 20px;align-self:center}.top h2 span{color:#77736f}
+.top p{max-width:46ch;margin-bottom:26px;color:#cfcbc6}.copy{align-self:center;padding-bottom:30px}
+.photo{width:min(100%,420px);aspect-ratio:4/5;justify-self:center;background:var(--o);border-radius:999px 999px 0 0;display:grid;place-items:end center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.photo b{font:120px Anton,Impact,sans-serif;align-self:center}
+h1{font-size:clamp(3.6rem,15.5vw,11.5rem);text-align:center;white-space:nowrap;margin-bottom:-.08em;position:relative}
+@media(max-width:760px){h1{white-space:normal}.top{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-top:40px}
+.stats div{background:var(--g);padding:26px}.stats .big{font-size:3.4rem;display:block;color:var(--o)}
+section{padding-top:100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px 24px}
+.cover{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;color:#fff;font-size:2rem;text-align:center;padding:0;position:relative}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+a:hover .cover img{transform:scale(1.05)}
+.card h3{font-size:1.6rem;margin-top:14px}.card p{color:var(--m)}
+.row{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;border-top:1px solid #ddd;padding:28px 0}
+.row h3{font-size:1.5rem}.row small{color:var(--o);font-weight:600}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+footer{background:var(--d);color:#fff;margin-top:100px;padding:80px 0 40px;text-align:center}
+footer .big{font-size:clamp(3.4rem,13vw,9rem);display:block;margin-bottom:30px}
+footer p{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.tabs button{font:600 14px Inter,system-ui,sans-serif;padding:11px 20px;border:1px solid var(--d);background:none;color:var(--d);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--o);border-color:var(--o);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+</style></head><body>
+<header class="hero"><div class="w">
+<nav><span class="big" style="font-size:1.6rem">Arsalan<span style="color:var(--o)">.</span></span><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a class="btn cv">Download CV</a></nav>
+<div class="top"><div class="copy"><h2>Websites <span>that are built to scale</span></h2><p id="tag"></p><a class="btn" href="#contact">Let’s talk</a></div><div class="photo" id="photo"><b>AS</b></div></div>
+<h1 id="name"></h1></div></header>
+<main class="w">
+<div class="stats"><div><span class="big">4+</span>Years of experience</div><div><span class="big" id="count"></span>Websites in portfolio</div><div><span class="big">2</span>Major brand accounts managed</div></div>
+<section id="work"><h2>Selected work</h2><div class="tabs" id="tabs"></div><div class="grid" id="works"></div></section>
+<section id="about"><h2>About me</h2><p id="aboutText" style="max-width:70ch;font-size:1.25rem"></p></section>
+<section id="experience"><h2>Experience</h2><div id="exp"></div></section>
+<section id="skills"><h2>Skills</h2><div id="skillList"></div></section>
+</main>
+<footer id="contact"><div class="w"><span class="big">Let’s talk now</span><a class="btn" id="mail"></a><p id="links"></p></div></footer>
+<script>
+// ===== SIRF YEH HISSA EDIT KAREIN =====
+const me = {
+  name: "Arsalan Shani",
+  role: "Senior Software Engineer | CMS, WordPress & Shopify",
+  tagline: "I build scalable websites, online stores and automation workflows, with 4+ years of experience. Based in Karachi, Pakistan.",
+  about: "Senior Software Engineer with 4+ years in CMS development, WordPress and Shopify projects, API integration and workflow automation. Skilled in architecture decisions, code optimization, problem-solving and cross-functional collaboration, with a focus on scalable solutions and intuitive user experiences.",
+  cv: "cv.pdf",
+  photo: "photo.png",
+  email: "shnaiarsalan221@gmail.com",
+  github: "",
+  linkedin: "https://linkedin.com/in/arsalan-shani-126384249",
+  skills: [
+    ["CMS and website builders", "Custom CMS Development, WordPress, Webflow, Framer"],
+    ["E-commerce", "Shopify (Liquid), BigCommerce"],
+    ["Marketing and automation", "Klaviyo, n8n, GoHighLevel"],
+    ["Integration", "Third-party API integration"],
+    ["Languages", "English (fluent), Urdu (native)"]
+  ],
+  tabs: ["WordPress", "Shopify", "Custom CMS", "Webflow / Framer"],
+  projects: [
+    {title: "Brand digital management", text: "Managed two major brand accounts, covering multi-site development, client communication and independent delivery across platforms.", code: "", live: ""},
+    {title: "swedishcandy.com", text: "", code: "", live: "https://swedishcandy.com", type: ""},
+    {title: "www.olyxir.com", text: "", code: "", live: "https://www.olyxir.com", type: ""},
+    {title: "drinkhrw.com", text: "", code: "", live: "https://drinkhrw.com", type: ""},
+    {title: "sub.jstalenthub.com", text: "", code: "", live: "https://sub.jstalenthub.com", type: ""},
+    {title: "swoikconstruction.com", text: "", code: "", live: "https://swoikconstruction.com", type: ""},
+    {title: "ignite1.demotestlink.cc", text: "", code: "", live: "https://ignite1.demotestlink.cc", type: ""},
+    {title: "industry.demotestlink.cc", text: "", code: "", live: "https://industry.demotestlink.cc", type: ""}
+  ],
+  experience: [
+    {title: "Senior Software Engineer, Techvircity", date: "May 2026 to present", text: "Build custom CMS solutions and automation workflows. Independently develop and maintain multiple client websites, delivering scalable WordPress and CMS-based projects."},
+    {title: "Senior Software Engineer, Markcoders", date: "March 2023 to May 2026", text: "Led architecture decisions for WordPress and Shopify projects. Built advanced custom CMS solutions and automation workflows, integrated third-party APIs, and reviewed and optimized codebases for quality and performance."},
+    {title: "CMS Developer, Marcell Technologies", date: "August 2022 to February 2023", text: "Built client websites on CMS platforms from requirement documents, delivered them within deadlines and collaborated with cross-functional teams."}
+  ],
+  education: [
+    {title: "BS Information Technology, University of Sindh, Jamshoro", date: "2017 to 2021", text: ""}
+  ]
+};
+// ===== EDIT YAHAN KHATAM =====
+const $=id=>document.getElementById(id);
+$("name").textContent=me.name;$("tag").textContent=me.tagline;$("aboutText").textContent=me.about;
+document.querySelectorAll(".cv").forEach(a=>{a.href=me.cv;a.download=""});
+const img=new Image();img.alt=me.name;img.onload=()=>$("photo").replaceChildren(img);img.src=me.photo;
+const colors=["#f0562b","#1f1e1d","#8a6d4b","#245b6b"];
+const sites=me.projects.filter(p=>p.live);
+$("count").textContent=sites.length;
+function show(tab){
+  const list=sites.filter(p=>tab==="All"||p.type===tab);
+  $("works").innerHTML=list.map((p,i)=>{const n=p.title.replace("www.",""),k=n.split(".")[0];return `<a class="card" href="${p.live}" target="_blank" rel="noopener"><div class="cover big" style="background:${colors[i%4]}">${k}<img src="shots/${k}.jpg" alt="${n} screenshot" loading="lazy" onerror="this.remove()"></div><h3>${n}</h3><p>${p.text||"Visit live website"}</p></a>`}).join("")||"<p>Projects coming soon.</p>";
+  [...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===tab));
+}
+["All",...me.tabs].forEach(t=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>show(t);$("tabs").append(x)});
+show("All");
+$("exp").innerHTML=[...me.experience,...me.education].map(x=>`<div class="row"><div><h3>${x.title}</h3><small>${x.date}</small></div><p>${x.text}</p></div>`).join("");
+$("skillList").innerHTML=me.skills.map(([g,s])=>`<div class="row"><h3>${g}</h3><p>${s}</p></div>`).join("");
+$("mail").href="mailto:"+me.email;$("mail").textContent=me.email;
+$("links").innerHTML=[[me.linkedin,"LinkedIn"],[me.github,"GitHub"]].filter(x=>x[0]).map(([u,t])=>`<a href="${u}">${t}</a>`).join("")+`<a href="${me.cv}" download>Download CV</a>`;
+</script></body></html>
