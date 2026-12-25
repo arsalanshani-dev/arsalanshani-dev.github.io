@@ -101,7 +101,7 @@ const sites=me.projects.filter(p=>p.live);
 $("count").textContent=sites.length;
 function show(tab){
   const list=sites.filter(p=>tab==="All"||p.type===tab);
-  $("works").innerHTML=list.map((p,i)=>{const n=p.title.replace("www.",""),k=n.split(".")[0];return `<a class="card" href="${p.live}" target="_blank" rel="noopener"><div class="cover big" style="background:${colors[i%4]}">${k}<img src="shots/${k}.jpg" alt="${n} screenshot" loading="lazy" onerror="this.remove()"></div><h3>${n}</h3><p>${p.text||"Visit live website"}</p></a>`}).join("")||"<p>Projects coming soon.</p>";
+  $("works").innerHTML=list.map((p,i)=>{const n=p.title.replace("www.",""),k=n.split(".")[0];return `<a class="card" href="${p.live}" target="_blank" rel="noopener"><div class="cover big" style="background:${colors[i%4]}">${k}<img src="shots/${k}.png" alt="${n} screenshot" loading="lazy" onerror="this.remove()"></div><h3>${n}</h3><p>${p.text||"Visit live website"}</p></a>`}).join("")||"<p>Projects coming soon.</p>";
   [...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===tab));
 }
 ["All",...me.tabs].forEach(t=>{const x=document.createElement("button");x.textContent=t;x.onclick=()=>show(t);$("tabs").append(x)});
